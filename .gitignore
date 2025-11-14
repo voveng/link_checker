@@ -1,0 +1,48 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary, generated with `go test -c`
+*.test
+
+# Output of the go toolchain for unit tests
+# _testmain.go
+
+# Coverage profile, generated with `go test -coverprofile`
+*.coverprofile
+
+# Go workspace file
+go.work
+
+# Dependencies
+#
+# Except for the go.mod and go.sum files, module dependencies are stored in the
+# module cache (GOPATH/pkg/mod) and are not checked into VCS.
+#
+# If you're using an older version of Go that doesn't support Go modules,
+# or if you're using an alternate dependency management solution,
+# you may need to modify this section. For example, if you use godep,
+# you might need to uncomment the godep line below.
+#
+# godep:
+# vendor/
+
+# Go build directory
+.gobuild/
+
+# Environment variables
+.env
+.env.*
+
+# IDE-specific files
+.idea/
+.vscode/
+
+# macOS specific files
+.DS_Store
+
+# Compiled binaries
+bin/
+checker
