@@ -9,9 +9,11 @@ import (
 	"syscall"
 
 	"checker/config"
-	"checker/model"
+	"checker/handler"
 	"checker/service"
 	"checker/storage"
+
+	"github.com/gorilla/mux"
 )
 
 func main() {
@@ -21,13 +23,14 @@ func main() {
 	}
 	storage := storage.NewFileStorage(cfg.Storage.FilePath)
 	service := service.NewCheckerService(storage)
-
-	service.AddURL(model.Url{Url: "https://www.google.com"})
-	service.Start()
+	handler := handler.NewHandler(service)
+	r := mux.NewRouter()
+	r.HandleFunc("/check", handler.CheckLinksHandler).Methods("POST")
+	r.HandleFunc("/status/{id}", handler.GetStatusHandler).Methods("GET")
 
 	server := &http.Server{
 		Addr:    ":" + cfg.Server.Port,
-		Handler: nil,
+		Handler: r,
 	}
 	go func() {
 		fmt.Printf("Server starting on :%s\n", cfg.Server.Port)
