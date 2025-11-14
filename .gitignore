@@ -46,3 +46,4 @@ go.work
 # Compiled binaries
 bin/
 checker
+state.json

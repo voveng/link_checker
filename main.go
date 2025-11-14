@@ -9,6 +9,9 @@ import (
 	"syscall"
 
 	"checker/config"
+	"checker/model"
+	"checker/service"
+	"checker/storage"
 )
 
 func main() {
@@ -16,6 +19,12 @@ func main() {
 	if err != nil {
 		log.Fatalf("Failed to load configuration: %v", err)
 	}
+	storage := storage.NewFileStorage(cfg.Storage.FilePath)
+	service := service.NewCheckerService(storage)
+
+	service.AddURL(model.Url{Url: "https://www.google.com"})
+	service.Start()
+
 	server := &http.Server{
 		Addr:    ":" + cfg.Server.Port,
 		Handler: nil,
@@ -31,5 +40,4 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 	fmt.Println("\nShutting down server...")
-
 }

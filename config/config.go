@@ -6,12 +6,13 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-type ServerConfig struct {
-	Port string `yaml:"port"`
-}
-
 type Config struct {
-	Server ServerConfig `yaml:"server"`
+	Server struct {
+		Port string `yaml:"port"`
+	} `yaml:"server"`
+	Storage struct {
+		FilePath string `yaml:"file_path"`
+	} `yaml:"storage"`
 }
 
 func LoadConfig(path string) (*Config, error) {
